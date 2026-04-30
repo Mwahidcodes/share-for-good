@@ -143,7 +143,7 @@ function Login() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full h-16 px-6 bg-gray-50 border-gray-100 rounded-2xl focus:bg-white focus:ring-2 focus:ring-[#124074] focus:border-transparent transition-all outline-none text-gray-900 font-normal text-lg placeholder:text-base placeholder:font-light"
-                  placeholder="you@example.com"
+                  placeholder="Enter your email address"
                   readOnly
                   onFocus={(e) => e.target.removeAttribute('readonly')}
                   autoComplete="off"

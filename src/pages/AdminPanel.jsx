@@ -426,6 +426,12 @@ function AdminPanel() {
     const actionId = `verify-${request.id}`;
     try {
       setSubmittingId(actionId);
+
+      // Optimistically update local state for instant feedback
+      setVerifications(prev => 
+        prev.map(req => req.id === request.id ? { ...req, status: 'approved' } : req)
+      );
+
       const { error: userError } = await supabase
         .from("users")
         .update({ is_verified: true })
@@ -465,6 +471,12 @@ function AdminPanel() {
     const actionId = `verify-${requestId}`;
     try {
       setSubmittingId(actionId);
+
+      // Optimistically update local state for instant feedback
+      setVerifications(prev => 
+        prev.map(req => req.id === requestId ? { ...req, status: 'rejected' } : req)
+      );
+
       // Get request details before updating
       const { data: request } = await supabase
         .from("verification_requests")
@@ -501,6 +513,8 @@ function AdminPanel() {
       setFeedback({ type: "success", message: "Verification request rejected." });
       setRejectModal(null);
       setRejectionReason("");
+      
+      // Still reload to ensure sync
       reloadVerifications();
     } catch (error) {
       setFeedback({ type: "error", message: "Error rejecting verification: " + error.message });
@@ -1279,7 +1293,7 @@ function AdminPanel() {
   return (
     <div className="admin-layout">
       {/* Sidebar Navigation */}
-      <aside className="admin-sidebar">
+      <aside className="admin-sidebar no-scrollbar">
         <div className="sidebar-header">
           <div className="sidebar-website-logo">
             <div className="logo-icon">
@@ -1513,9 +1527,6 @@ function AdminPanel() {
                               <strong>Email:</strong> {request.user_email}
                             </p>
                             <p>
-                              <strong>Document:</strong> {request.affidavit_name}
-                            </p>
-                            <p>
                               <strong>Reason:</strong> {request.reason}
                             </p>
                             <p>
@@ -1523,11 +1534,30 @@ function AdminPanel() {
                               {new Date(request.created_at).toLocaleDateString()}
                             </p>
                             {request.affidavit_url && (
-                              <div className="document-preview">
-                                <DocumentViewer
-                                  filePath={request.affidavit_url}
-                                  fileName={request.affidavit_name}
-                                />
+                              <div className="document-list-admin" style={{ marginTop: '15px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                                {(() => {
+                                  const urls = request.affidavit_url.split('|');
+                                  const names = (request.affidavit_name || '').split('|');
+                                  
+                                  const renderRow = (label, url, name) => (
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                                      <span style={{ fontSize: '13px', fontWeight: '700', color: '#475569', minWidth: '130px' }}>{label}:</span>
+                                      {url ? (
+                                        <DocumentViewer filePath={url} fileName={name || label} />
+                                      ) : (
+                                        <span style={{ color: '#94a3b8', paddingLeft: '10px' }}>-</span>
+                                      )}
+                                    </div>
+                                  );
+
+                                  return (
+                                    <>
+                                      {renderRow('Affidavit', urls[0], names[0])}
+                                      {renderRow('Bank Statement', urls[1], names[1])}
+                                      {renderRow('Rent Agreement', urls[2], names[2])}
+                                    </>
+                                  );
+                                })()}
                               </div>
                             )}
                           </div>
@@ -1538,7 +1568,7 @@ function AdminPanel() {
                                 onClick={() => handleApprove(request)}
                                 disabled={submittingId === `verify-${request.id}`}
                               >
-                                {submittingId === `verify-${request.id}` ? 'Approving...' : 'Approve & Verify User'}
+                                {submittingId === `verify-${request.id}` ? 'Approving...' : 'Approve'}
                               </button>
                               <button
                                 className="btn-reject"
@@ -2098,6 +2128,22 @@ function AdminPanel() {
                     )}
                   </div>
                   <div className="admin-filter-group">
+                    <label>Category</label>
+                    <CustomDropdown
+                      options={[
+                        { value: "all", label: "All Categories" },
+                        { value: "electronics", label: "Electronics" },
+                        { value: "clothes", label: "Clothes" },
+                        { value: "furniture", label: "Furniture" },
+                        { value: "toys", label: "Toys" },
+                        { value: "educational material", label: "Educational Material" },
+                        { value: "other", label: "Other" }
+                      ]}
+                      value={productDonationCategoryFilter}
+                      onChange={setProductDonationCategoryFilter}
+                    />
+                  </div>
+                  <div className="admin-filter-group">
                     <label>Status</label>
                     <CustomDropdown
                       options={[
@@ -2123,12 +2169,13 @@ function AdminPanel() {
                       onChange={setProductDonationSortBy}
                     />
                   </div>
-                  {(productDonationSearch || productDonationStatusFilter !== "all" || productDonationSortBy !== "newest") && (
+                  {(productDonationSearch || productDonationStatusFilter !== "all" || productDonationCategoryFilter !== "all" || productDonationSortBy !== "newest") && (
                     <button
                       className="admin-clear-filters"
                       onClick={() => {
                         setProductDonationSearch("");
                         setProductDonationStatusFilter("all");
+                        setProductDonationCategoryFilter("all");
                         setProductDonationSortBy("newest");
                       }}
                     >
@@ -2139,6 +2186,7 @@ function AdminPanel() {
                 {(() => {
                   const filtered = productDonations.filter((d) => {
                     if (productDonationStatusFilter !== "all" && d.status !== productDonationStatusFilter) return false;
+                    if (productDonationCategoryFilter !== "all" && d.category.toLowerCase() !== productDonationCategoryFilter) return false;
                     if (productDonationSearch.trim()) {
                       const search = productDonationSearch.toLowerCase();
                       return (
@@ -2774,7 +2822,7 @@ function AdminPanel() {
                     rows="4"
                     required
                   />
-                  <small>This reason will be shown to the user in their notification.</small>
+
                 </div>
                 <div className="reject-modal-actions">
                   <button

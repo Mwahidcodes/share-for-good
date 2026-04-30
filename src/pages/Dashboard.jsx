@@ -14,7 +14,8 @@ import {
   Search,
   X,
   Filter,
-  ArrowRight
+  ArrowRight,
+  Shield
 } from "lucide-react";
 import { supabase } from "../supabaseClient";
 import LoadingSpinner from "../components/LoadingSpinner";
@@ -22,6 +23,7 @@ import ErrorMessage from "../components/ErrorMessage";
 import SkeletonLoader from "../components/SkeletonLoader";
 import { getErrorMessage } from "../utils/errorHandler";
 import AuthenticatedNavbar from "../components/AuthenticatedNavbar";
+import VerificationFormModal from "../components/VerificationFormModal";
 import CustomDropdown from "../components/CustomDropdown";
 
 function Dashboard() {
@@ -39,6 +41,8 @@ function Dashboard() {
   const [historyTab, setHistoryTab] = useState("stats"); // 'stats', 'donations', 'requests'
   const [donationHistory, setDonationHistory] = useState([]);
   const [requestHistory, setRequestHistory] = useState([]);
+  const [showVerificationModal, setShowVerificationModal] = useState(false);
+  const [showVerificationForm, setShowVerificationForm] = useState(false);
 
   const [donationSearch, setDonationSearch] = useState("");
   const [donationFilter, setDonationFilter] = useState("all"); // all, cash, product
@@ -442,11 +446,31 @@ function Dashboard() {
   };
 
   const handleRequestClick = async () => {
+    try {
+      // Fetch latest status to be 100% sure
+      const { data, error } = await supabase
+        .from("users")
+        .select("is_verified")
+        .eq("id", currentUser.id)
+        .single();
 
-    if (!currentUser.is_verified) {
-      navigate("/verify-documents");
-    } else {
-      navigate("/request-donation");
+      if (data?.is_verified) {
+        // Update local state and storage too
+        const updatedUser = { ...currentUser, is_verified: true };
+        setCurrentUser(updatedUser);
+        localStorage.setItem("currentUser", JSON.stringify(updatedUser));
+        navigate("/request-donation");
+      } else {
+        setShowVerificationForm(true);
+      }
+    } catch (err) {
+      console.error("Error checking verification status:", err);
+      // Fallback to current state
+      if (!currentUser.is_verified) {
+        setShowVerificationForm(true);
+      } else {
+        navigate("/request-donation");
+      }
     }
   };
 
@@ -541,7 +565,10 @@ function Dashboard() {
         {/* Action Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 px-2">
           {/* Request Donation Card */}
-          <div className="group relative bg-white rounded-[2rem] p-6 transition-all duration-500 hover:-translate-y-2 border border-blue-50/50 shadow-xl shadow-blue-900/5 overflow-hidden flex flex-col h-full">
+          <div
+            onClick={handleRequestClick}
+            className="group relative bg-white rounded-[2rem] p-6 transition-all duration-500 hover:-translate-y-2 border border-blue-50/50 shadow-xl shadow-blue-900/5 overflow-hidden flex flex-col h-full cursor-pointer hover:shadow-2xl hover:border-[#124074]/20"
+          >
             <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-full blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
             <div className="relative mb-3">
@@ -555,19 +582,19 @@ function Dashboard() {
               </p>
             </div>
 
-            <button
-              onClick={() => navigate("/request-donation")}
-              className="group relative py-2 mt-auto flex w-max items-center justify-start gap-3"
-            >
+            <div className="group relative py-2 mt-auto flex w-max items-center justify-start gap-3">
               <span className="font-bold text-xl text-[#124074] transition-transform duration-300 group-hover:translate-x-1">
                 Request Now
               </span>
               <ArrowRight className="w-5 h-5 text-[#124074] transition-transform duration-300 group-hover:translate-x-2" />
-            </button>
+            </div>
           </div>
 
           {/* Make Donation Card */}
-          <div className="group relative bg-white rounded-[2rem] p-6 transition-all duration-500 hover:-translate-y-2 border border-blue-50/50 shadow-xl shadow-blue-900/5 overflow-hidden flex flex-col h-full">
+          <div
+            onClick={handleDonateClick}
+            className="group relative bg-white rounded-[2rem] p-6 transition-all duration-500 hover:-translate-y-2 border border-blue-50/50 shadow-xl shadow-blue-900/5 overflow-hidden flex flex-col h-full cursor-pointer hover:shadow-2xl hover:border-[#124074]/20"
+          >
             <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-full blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
             <div className="relative mb-3">
@@ -581,19 +608,19 @@ function Dashboard() {
               </p>
             </div>
 
-            <button
-              onClick={() => navigate("/donate")}
-              className="group relative py-2 mt-auto flex w-max items-center justify-start gap-3"
-            >
+            <div className="group relative py-2 mt-auto flex w-max items-center justify-start gap-3">
               <span className="font-bold text-xl text-[#124074] transition-transform duration-300 group-hover:translate-x-1">
                 Donate Now
               </span>
               <ArrowRight className="w-5 h-5 text-[#124074] transition-transform duration-300 group-hover:translate-x-2" />
-            </button>
+            </div>
           </div>
 
           {/* Browse Products Card */}
-          <div className="group relative bg-white rounded-[2rem] p-6 transition-all duration-500 hover:-translate-y-2 border border-blue-50/50 shadow-xl shadow-blue-900/5 overflow-hidden flex flex-col h-full">
+          <div
+            onClick={() => navigate("/browse")}
+            className="group relative bg-white rounded-[2rem] p-6 transition-all duration-500 hover:-translate-y-2 border border-blue-50/50 shadow-xl shadow-blue-900/5 overflow-hidden flex flex-col h-full cursor-pointer hover:shadow-2xl hover:border-[#124074]/20"
+          >
             <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-full blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
             <div className="relative mb-3">
@@ -607,19 +634,19 @@ function Dashboard() {
               </p>
             </div>
 
-            <button
-              onClick={() => navigate("/browse")}
-              className="group relative py-2 mt-auto flex w-max items-center justify-start gap-3"
-            >
+            <div className="group relative py-2 mt-auto flex w-max items-center justify-start gap-3">
               <span className="font-bold text-xl text-[#124074] transition-transform duration-300 group-hover:translate-x-1">
                 Browse Items
               </span>
               <ArrowRight className="w-5 h-5 text-[#124074] transition-transform duration-300 group-hover:translate-x-2" />
-            </button>
+            </div>
           </div>
 
           {/* Live Bidding Card */}
-          <div className="group relative bg-white rounded-[2rem] p-6 transition-all duration-500 hover:-translate-y-2 border border-blue-50/50 shadow-xl shadow-blue-900/5 overflow-hidden flex flex-col h-full">
+          <div
+            onClick={() => navigate("/bidding-gallery")}
+            className="group relative bg-white rounded-[2rem] p-6 transition-all duration-500 hover:-translate-y-2 border border-blue-50/50 shadow-xl shadow-blue-900/5 overflow-hidden flex flex-col h-full cursor-pointer hover:shadow-2xl hover:border-[#124074]/20"
+          >
             <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-full blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
             <div className="relative mb-3">
@@ -633,15 +660,12 @@ function Dashboard() {
               </p>
             </div>
 
-            <button
-              onClick={() => navigate("/bidding-gallery")}
-              className="group relative py-2 mt-auto flex w-max items-center justify-start gap-3"
-            >
+            <div className="group relative py-2 mt-auto flex w-max items-center justify-start gap-3">
               <span className="font-bold text-xl text-[#124074] transition-transform duration-300 group-hover:translate-x-1">
                 View Bidding
               </span>
               <ArrowRight className="w-5 h-5 text-[#124074] transition-transform duration-300 group-hover:translate-x-2" />
-            </button>
+            </div>
           </div>
         </div>
 
@@ -655,8 +679,8 @@ function Dashboard() {
             <button
               onClick={() => setHistoryTab("stats")}
               className={`pb-4 px-2 flex items-center gap-2 text-base font-medium transition-colors border-b-2 -mb-px ${historyTab === "stats"
-                  ? "text-[#1db5f4] border-[#1db5f4]"
-                  : "text-slate-600 border-transparent hover:text-slate-900 hover:border-gray-300"
+                ? "text-[#1db5f4] border-[#1db5f4]"
+                : "text-slate-600 border-transparent hover:text-slate-900 hover:border-gray-300"
                 }`}
             >
               <TrendingUp className="w-5 h-5" />
@@ -665,8 +689,8 @@ function Dashboard() {
             <button
               onClick={() => setHistoryTab("donations")}
               className={`pb-4 px-2 flex items-center gap-2 text-base font-medium transition-colors border-b-2 -mb-px ${historyTab === "donations"
-                  ? "text-[#1db5f4] border-[#1db5f4]"
-                  : "text-slate-600 border-transparent hover:text-slate-900 hover:border-gray-300"
+                ? "text-[#1db5f4] border-[#1db5f4]"
+                : "text-slate-600 border-transparent hover:text-slate-900 hover:border-gray-300"
                 }`}
             >
               <Heart className="w-5 h-5" />
@@ -675,8 +699,8 @@ function Dashboard() {
             <button
               onClick={() => setHistoryTab("requests")}
               className={`pb-4 px-2 flex items-center gap-2 text-base font-medium transition-colors border-b-2 -mb-px ${historyTab === "requests"
-                  ? "text-[#1db5f4] border-[#1db5f4]"
-                  : "text-slate-600 border-transparent hover:text-slate-900 hover:border-gray-300"
+                ? "text-[#1db5f4] border-[#1db5f4]"
+                : "text-slate-600 border-transparent hover:text-slate-900 hover:border-gray-300"
                 }`}
             >
               <Package className="w-5 h-5" />
@@ -735,7 +759,14 @@ function Dashboard() {
                   <h3 className="text-xl font-bold font-poppins text-gray-900 mb-6">Donations Breakdown</h3>
                   <div className="grid md:grid-cols-2 gap-6">
                     {/* Cash Donations */}
-                    <div className="card">
+                    <div
+                      className="card cursor-pointer hover:shadow-md transition-all hover:-translate-y-1"
+                      onClick={() => {
+                        setHistoryTab("donations");
+                        setDonationFilter("cash");
+                        window.scrollTo({ top: document.querySelector('#history-section')?.offsetTop - 100, behavior: 'smooth' });
+                      }}
+                    >
                       <div className="flex items-center gap-4 mb-6">
                         <div className="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center">
                           <DollarSign className="w-5 h-5 text-primary-600" />
@@ -768,7 +799,14 @@ function Dashboard() {
                     </div>
 
                     {/* Product Donations */}
-                    <div className="card">
+                    <div
+                      className="card cursor-pointer hover:shadow-md transition-all hover:-translate-y-1"
+                      onClick={() => {
+                        setHistoryTab("donations");
+                        setDonationFilter("product");
+                        window.scrollTo({ top: document.querySelector('#history-section')?.offsetTop - 100, behavior: 'smooth' });
+                      }}
+                    >
                       <div className="flex items-center gap-4 mb-6">
                         <div className="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center">
                           <Package className="w-5 h-5 text-primary-600" />
@@ -801,7 +839,14 @@ function Dashboard() {
                   <h3 className="text-xl font-bold font-poppins text-gray-900 mb-6">Requests Breakdown</h3>
                   <div className="grid md:grid-cols-2 gap-6">
                     {/* Cash Requests */}
-                    <div className="card">
+                    <div
+                      className="card cursor-pointer hover:shadow-md transition-all hover:-translate-y-1"
+                      onClick={() => {
+                        setHistoryTab("requests");
+                        setRequestFilter("cash");
+                        window.scrollTo({ top: document.querySelector('#history-section')?.offsetTop - 100, behavior: 'smooth' });
+                      }}
+                    >
                       <div className="flex items-center gap-4 mb-6">
                         <div className="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center">
                           <DollarSign className="w-5 h-5 text-primary-600" />
@@ -828,7 +873,14 @@ function Dashboard() {
                     </div>
 
                     {/* Product Requests */}
-                    <div className="card">
+                    <div
+                      className="card cursor-pointer hover:shadow-md transition-all hover:-translate-y-1"
+                      onClick={() => {
+                        setHistoryTab("requests");
+                        setRequestFilter("product");
+                        window.scrollTo({ top: document.querySelector('#history-section')?.offsetTop - 100, behavior: 'smooth' });
+                      }}
+                    >
                       <div className="flex items-center gap-4 mb-6">
                         <div className="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center">
                           <Package className="w-5 h-5 text-primary-600" />
@@ -889,8 +941,8 @@ function Dashboard() {
                     <button
                       onClick={() => setShowDonationFilters(!showDonationFilters)}
                       className={`flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold transition-all w-full md:w-auto shrink-0 shadow-sm ${showDonationFilters || donationFilter !== "all" || donationStatusFilter !== "all"
-                          ? "bg-primary-50 text-primary-700 border border-primary-200 hover:bg-primary-100"
-                          : "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+                        ? "bg-primary-50 text-primary-700 border border-primary-200 hover:bg-primary-100"
+                        : "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:border-gray-300"
                         }`}
                     >
                       <Filter className="w-5 h-5" />
@@ -1061,8 +1113,8 @@ function Dashboard() {
                     <button
                       onClick={() => setShowRequestFilters(!showRequestFilters)}
                       className={`flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold transition-all w-full md:w-auto shrink-0 shadow-sm ${showRequestFilters || requestFilter !== "all" || requestStatusFilter !== "all"
-                          ? "bg-primary-50 text-primary-700 border border-primary-200 hover:bg-primary-100"
-                          : "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+                        ? "bg-primary-50 text-primary-700 border border-primary-200 hover:bg-primary-100"
+                        : "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:border-gray-300"
                         }`}
                     >
                       <Filter className="w-5 h-5" />
@@ -1204,6 +1256,50 @@ function Dashboard() {
 
 
       </div>
+
+      {/* Verification Required Modal */}
+      {showVerificationModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-fade-in" onClick={() => setShowVerificationModal(false)}></div>
+          <div className="relative bg-white w-full max-w-md p-8 rounded-[2rem] shadow-2xl animate-slide-up text-center">
+            <div className="w-20 h-20 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
+              <Shield className="w-10 h-10" />
+            </div>
+            <h2 className="text-2xl font-black text-slate-900 mb-3 tracking-tight">Verification Required</h2>
+            <p className="text-slate-500 font-medium leading-relaxed mb-8">
+              To ensure the safety and trust of our community, you must verify your identity by uploading documents before you can request assistance.
+            </p>
+            <div className="flex flex-col gap-3">
+              <button 
+                onClick={() => {
+                  setShowVerificationModal(false);
+                  setShowVerificationForm(true);
+                }}
+                className="w-full bg-[#124074] text-white py-4 rounded-xl font-bold uppercase tracking-widest hover:bg-[#103866] transition-colors shadow-lg shadow-blue-900/20"
+              >
+                Verify Now
+              </button>
+              <button 
+                onClick={() => setShowVerificationModal(false)}
+                className="w-full bg-slate-50 text-slate-500 py-4 rounded-xl font-bold uppercase tracking-widest hover:bg-slate-100 transition-colors"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Verification Form Modal */}
+      <VerificationFormModal 
+        isOpen={showVerificationForm} 
+        onClose={() => setShowVerificationForm(false)}
+        onSuccess={() => {
+          setShowVerificationForm(false);
+          // Refresh user data or show a success message
+          window.location.reload();
+        }}
+      />
+
     </div>
   );
 }

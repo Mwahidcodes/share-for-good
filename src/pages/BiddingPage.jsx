@@ -1327,198 +1327,75 @@ function BiddingPage() {
 
       </section>
 
-
-
       {/* Filters */}
-
-      <section className="py-8 bg-gray-50">
-
+      <section className="py-12 bg-gray-50/50">
         <div className="max-w-7xl mx-auto px-4">
-
-          <div className="card bg-white shadow-sm border border-gray-100">
-
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-
-              <div className="flex items-center gap-3">
-
-                <div className="w-10 h-10 bg-accent-100 rounded-xl flex items-center justify-center">
-
-                  <Filter className="w-5 h-5 text-accent-600" />
-
+          <div className="bg-white rounded-[2rem] border border-slate-100 shadow-[0_20px_50px_rgba(0,0,0,0.03)] p-10">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-10">
+              <div className="flex items-center gap-5">
+                <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-[#124074] shadow-sm">
+                  <Filter className="w-6 h-6" />
                 </div>
-
                 <div>
-
-                  <h3 className="text-lg font-semibold font-poppins text-gray-900">Filter & Sort</h3>
-
-                  <p className="text-sm text-gray-500">Refine your search</p>
-
+                  <h3 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Filter & Sort</h3>
+                  <p className="text-sm text-slate-400 font-medium">Refine your search</p>
                 </div>
-
               </div>
 
-
-
-              {/* Results Count */}
-
-              <div className="flex items-center gap-2">
-
-                <span className="text-sm text-gray-600 font-medium">
-
-                  Showing <span className="text-accent-600 font-bold">{filteredProducts.length}</span> of <span className="text-gray-900 font-bold">{biddingProducts.length}</span> products
-
+              <div className="flex items-center gap-2 px-6 py-2.5 bg-slate-50 rounded-full border border-slate-100">
+                <span className="text-xs text-slate-500 font-bold uppercase tracking-wider">
+                  Showing <span className="text-[#124074]">{filteredProducts.length}</span> of <span className="text-slate-900">{biddingProducts.length}</span> auctions
                 </span>
-
               </div>
-
             </div>
 
-
-
-            {/* Search Box */}
-
-            <div className="mb-6">
-
-              <div className="relative">
-
-                <input
-
-                  type="text"
-
-                  placeholder="Search by product name, description, category, or bidder..."
-
-                  value={searchTerm}
-
-                  onChange={(e) => setSearchTerm(e.target.value)}
-
-                  className="w-full px-4 py-3 pl-12 rounded-xl border-2 border-gray-200 bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-accent-500 transition-all"
-
-                />
-
-                <Eye className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-
-                {searchTerm && (
-
-                  <button
-
-                    onClick={() => setSearchTerm("")}
-
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-
-                  >
-
-                    <X className="w-5 h-5" />
-
-                  </button>
-
-                )}
-
-              </div>
-
-            </div>
-
-
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {/* Status Filter */}
-
-              <div className="flex flex-col gap-2">
-
-                <label className="text-sm font-semibold font-poppins text-gray-700 flex items-center gap-2">
-
-                  <Clock className="w-4 h-4 text-accent-500" />
-
+              <div className="flex flex-col gap-3">
+                <label className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] flex items-center gap-2 ml-1">
+                  <Clock className="w-3.5 h-3.5" />
                   Status
-
                 </label>
-
                 <CustomDropdown
-
                   options={[
-
                     { value: "all", label: "All Status" },
-
-                    { value: "active", label: "🟢 Active" },
-
-                    { value: "upcoming", label: "⏰ Upcoming" }
-
+                    { value: "active", label: "Active" },
+                    { value: "upcoming", label: "Upcoming" }
                   ]}
-
                   value={statusFilter}
-
                   onChange={setStatusFilter}
-
                   placeholder="Select Status"
-
                 />
-
               </div>
-
-
 
               {/* Category Filter */}
-
-              <div className="flex flex-col gap-2">
-
-                <label className="text-sm font-semibold font-poppins text-gray-700 flex items-center gap-2">
-
-                  <Gavel className="w-4 h-4 text-accent-500" />
-
+              <div className="flex flex-col gap-3">
+                <label className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] flex items-center gap-2 ml-1">
+                  <Gavel className="w-3.5 h-3.5" />
                   Category
-
                 </label>
-
                 <CustomDropdown
-
                   options={[
-
                     { value: "all", label: "All Categories" },
-
                     { value: "Electronics", label: "Electronics" },
-
-                    { value: "Clothing", label: "Clothing" },
-
+                    { value: "Clothes", label: "Clothes" },
                     { value: "Furniture", label: "Furniture" },
-
-                    { value: "Books", label: "Books" },
-
                     { value: "Toys", label: "Toys" },
-
-                    { value: "Food Items", label: "Food Items" },
-
-                    { value: "Medical Supplies", label: "Medical Supplies" },
-
-                    { value: "Educational Materials", label: "Educational Materials" },
-
+                    { value: "Educational Material", label: "Educational Material" },
                     { value: "Other", label: "Other" }
-
                   ]}
-
                   value={categoryFilter}
-
                   onChange={setCategoryFilter}
-
                   placeholder="Select Category"
-
                 />
-
               </div>
 
-
-
               {/* Sort By */}
-
-              <div className="flex flex-col gap-2">
-
-                <label className="text-sm font-semibold font-poppins text-gray-700 flex items-center gap-2">
-
-                  <TrendingUp className="w-4 h-4 text-accent-500" />
-
+              <div className="flex flex-col gap-3">
+                <label className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] flex items-center gap-2 ml-1">
+                  <TrendingUp className="w-3.5 h-3.5" />
                   Sort By
-
                 </label>
-
                 <CustomDropdown
                   options={[
                     { value: "newest", label: "Newest First" },
@@ -1531,51 +1408,39 @@ function BiddingPage() {
                   onChange={setSortBy}
                   placeholder="Sort By"
                 />
-
               </div>
-
             </div>
 
-
-
-            {/* Clear Filters Button */}
-
-            {(searchTerm || statusFilter !== "all" || categoryFilter !== "all" || sortBy !== "newest") && (
-
-              <div className="mt-6 pt-6 border-t border-gray-200">
-
-                <button
-
-                  onClick={() => {
-
-                    setSearchTerm("");
-
-                    setStatusFilter("all");
-
-                    setCategoryFilter("all");
-
-                    setSortBy("newest");
-
-                  }}
-
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-50 text-red-600 border-2 border-red-200 hover:bg-red-100 hover:border-red-300 transition-all font-semibold text-sm font-poppins"
-
-                >
-
-                  <X className="w-4 h-4" />
-
-                  Clear All Filters
-
-                </button>
-
+            {/* Search Box & Clear */}
+            <div className="mt-10 pt-10 border-t border-slate-50 flex flex-col md:flex-row gap-4">
+              <div className="relative flex-1">
+                <input
+                  type="text"
+                  placeholder="Search by product name, description..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full px-6 py-4 pl-14 rounded-2xl border border-slate-100 bg-slate-50/50 text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#124074]/10 focus:border-[#124074]/20 transition-all placeholder:text-slate-300"
+                />
+                <Eye className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-300" />
               </div>
 
-            )}
-
+              {(searchTerm || statusFilter !== "all" || categoryFilter !== "all" || sortBy !== "newest") && (
+                <button
+                  onClick={() => {
+                    setSearchTerm("");
+                    setStatusFilter("all");
+                    setCategoryFilter("all");
+                    setSortBy("newest");
+                  }}
+                  className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-red-50 text-red-600 border border-red-100 hover:bg-red-100 transition-all font-bold text-xs uppercase tracking-widest"
+                >
+                  <X className="w-4 h-4" />
+                  Reset Filters
+                </button>
+              )}
+            </div>
           </div>
-
         </div>
-
       </section>
 
 

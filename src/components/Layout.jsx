@@ -8,7 +8,7 @@ const Layout = () => {
     // Pages where navbar and footer should be hidden
     const hideNavbarFooter = [
         '/dashboard',
-        '/verify-documents',
+
         '/request-donation',
         '/cash-request',
         '/product-request',

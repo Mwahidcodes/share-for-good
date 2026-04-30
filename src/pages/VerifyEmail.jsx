@@ -74,7 +74,7 @@ function VerifyEmail() {
           email: signupRecord.email.toLowerCase().trim(),
           password: signupRecord.password,
           phone: signupRecord.phone,
-          is_verified: true
+          is_verified: false
         }])
         .select();
 
@@ -106,7 +106,7 @@ function VerifyEmail() {
 
       <div className="w-full max-w-lg bg-white rounded-[2rem] shadow-2xl shadow-blue-900/10 p-8 md:p-12 relative z-10 border border-gray-100">
         <div className="absolute top-8 left-8">
-           <button
+          <button
             type="button"
             onClick={() => navigate("/signup")}
             className="w-10 h-10 bg-gray-50 border border-gray-100 rounded-xl flex items-center justify-center hover:bg-gray-100 transition-all shadow-sm active:scale-95"
@@ -121,9 +121,8 @@ function VerifyEmail() {
         </div>
 
         {feedback && (
-          <div className={`mb-8 p-4 border-l-4 rounded-xl text-sm font-bold flex items-center gap-3 transition-all ${
-            feedback.type === 'success' ? 'bg-green-50 border-green-500 text-green-700' : 'bg-red-50 border-red-500 text-red-700'
-          }`}>
+          <div className={`mb-8 p-4 border-l-4 rounded-xl text-sm font-bold flex items-center gap-3 transition-all ${feedback.type === 'success' ? 'bg-green-50 border-green-500 text-green-700' : 'bg-red-50 border-red-500 text-red-700'
+            }`}>
             {feedback.type === 'success' ? <CheckCircle2 className="w-5 h-5" /> : <div className="w-2 h-2 bg-current rounded-full" />}
             {feedback.message}
           </div>
@@ -132,13 +131,13 @@ function VerifyEmail() {
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label className="text-sm font-bold text-gray-700 tracking-wide ml-1">Email Address</label>
-            <input 
-              type="email" 
-              value={email} 
-              onChange={(e) => setEmail(e.target.value)} 
-              className="w-full h-12 px-5 mt-2 bg-gray-50 border-gray-100 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#124074] focus:border-transparent transition-all outline-none text-gray-900" 
-              placeholder="name@email.com" 
-              required 
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full h-12 px-5 mt-2 bg-gray-50 border-gray-100 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#124074] focus:border-transparent transition-all outline-none text-gray-900"
+              placeholder="name@email.com"
+              required
             />
           </div>
 
@@ -147,19 +146,19 @@ function VerifyEmail() {
               <label className="text-sm font-bold text-gray-700 tracking-wide">Verification OTP</label>
               <span className="text-[10px] uppercase font-bold text-gray-400 bg-gray-100 px-2 py-0.5 rounded">Expires in 10m</span>
             </div>
-            <input 
-              type="text" 
-              value={otp} 
-              onChange={(e) => setOtp(e.target.value)} 
-              className="w-full h-14 px-5 mt-2 bg-gray-50 border-gray-100 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#124074] focus:border-transparent transition-all outline-none text-gray-900 tracking-widest text-center font-bold text-2xl" 
-              placeholder="000000" 
+            <input
+              type="text"
+              value={otp}
+              onChange={(e) => setOtp(e.target.value)}
+              className="w-full h-14 px-5 mt-2 bg-gray-50 border-gray-100 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#124074] focus:border-transparent transition-all outline-none text-gray-900 tracking-widest text-center font-bold text-2xl"
+              placeholder="000000"
               maxLength={6}
-              required 
+              required
             />
           </div>
 
-          <button 
-            type="submit" 
+          <button
+            type="submit"
             disabled={loading}
             className={`w-full h-14 bg-[#124074] text-white rounded-2xl flex items-center justify-center active:scale-[0.98] transition-all shadow-xl shadow-blue-900/20 font-semibold text-lg ${loading ? 'opacity-70 cursor-not-allowed' : 'hover:bg-[#103866]'}`}
           >

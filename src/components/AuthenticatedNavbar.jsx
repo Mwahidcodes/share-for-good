@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
-import { Heart, Bell, User, LogOut, Gavel, Menu, X, RefreshCw, CheckCheck, ChevronDown, LayoutDashboard, HeartHandshake, PackageSearch, Settings, HandHeart, Gift, Package, CreditCard } from "lucide-react";
+import { Heart, Bell, User, LogOut, Gavel, Menu, X, RefreshCw, CheckCheck, Check, ChevronDown, LayoutDashboard, HeartHandshake, PackageSearch, Settings, HandHeart, Gift, Package, CreditCard } from "lucide-react";
 import { supabase } from "../supabaseClient";
 import BankDetailsForm from "./BankDetailsForm";
 
@@ -555,11 +555,16 @@ function AuthenticatedNavbar() {
           <div className="fixed top-20 right-4 w-96 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-card border border-gray-200 z-50 max-h-[calc(100vh-6rem)] flex flex-col animate-slide-up">
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-gray-200">
-              <h3 className="text-lg font-bold font-poppins text-gray-900">
-                Notifications {unreadCount > 0 && (
-                  <span className="text-primary-600">({unreadCount} unread)</span>
+              <div className="flex flex-col">
+                <h3 className="text-lg font-bold font-poppins text-gray-900 leading-none mb-1">
+                  Notifications
+                </h3>
+                {unreadCount > 0 && (
+                  <span className="text-sm font-bold text-primary-600">
+                    {unreadCount} Unread
+                  </span>
                 )}
-              </h3>
+              </div>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => {
@@ -638,15 +643,15 @@ function AuthenticatedNavbar() {
                           } ${isRejected ? 'border-l-4 border-red-500' : ''} ${isPositive ? 'border-l-4 border-green-500' : ''} ${isBankDetailsRequest ? 'border-l-4 border-blue-500' : ''}`}
                       >
                         <div className="flex gap-3">
-                          <div className={`flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center ${isBankDetailsRequest ? 'bg-blue-100 text-blue-600' :
-                              isPositive ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'
+                          <div className={`flex-shrink-0 w-8 h-8 flex items-center justify-center ${isBankDetailsRequest ? 'text-blue-600' :
+                              isPositive ? 'text-green-600' : 'text-red-600'
                             }`}>
                             {isBankDetailsRequest ? (
                               <CreditCard className="w-5 h-5" />
                             ) : isPositive ? (
-                              <span className="text-xl">✅</span>
+                              <Check className="w-6 h-6 stroke-[3]" />
                             ) : (
-                              <span className="text-xl">❌</span>
+                              <X className="w-6 h-6 stroke-[3]" />
                             )}
                           </div>
                           <div className="flex-1 min-w-0">

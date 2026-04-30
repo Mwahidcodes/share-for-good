@@ -42,35 +42,30 @@ const About = () => {
         {
             name: 'Muhammad Ali',
             role: 'Founder & CEO',
-            image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face',
+            image: '/assets/images/pakistani_man_ceo_1777119194200.png',
             bio: 'Passionate about creating social impact through technology.',
         },
         {
             name: 'Ayesha Malik',
             role: 'Head of Operations',
-            image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=face',
+            image: '/assets/images/pakistani_woman_operations_1777119209728.png',
             bio: 'Ensures smooth donation processes and recipient verification.',
         },
         {
             name: 'Hassan Ahmed',
             role: 'Tech Lead',
-            image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face',
+            image: '/assets/images/pakistani_man_tech_lead_1777119224766.png',
             bio: 'Building secure and scalable platforms for good.',
         },
         {
             name: 'Fatima Khan',
             role: 'Community Manager',
-            image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=face',
+            image: '/assets/images/pakistani_woman_community_manager_1777119241209.png',
             bio: 'Connecting donors and recipients with care and empathy.',
         },
     ];
 
-    const milestones = [
-        { year: '2022', title: 'Platform Launch', description: 'Started with a vision to transform charitable giving in Pakistan.' },
-        { year: '2023', title: 'First Million', description: 'Crossed Rs. 1 Million in donations distributed to verified recipients.' },
-        { year: '2024', title: 'AI Integration', description: 'Introduced AI-powered product verification for safer donations.' },
-        { year: '2025', title: 'National Recognition', description: 'Received award for most transparent charity platform.' },
-    ];
+
 
     return (
         <div className="animate-fade-in">
@@ -89,10 +84,7 @@ const About = () => {
                         </button>
                         
                         <div className="text-center max-w-3xl mx-auto flex-1">
-                            <div className="inline-flex items-center gap-2 bg-primary-100 text-primary-700 px-4 py-1.5 rounded-full text-xs font-semibold mb-3 shadow-sm">
-                                <HandHeart className="w-3 h-3" />
-                                <span>Our Story</span>
-                            </div>
+
                             <h1 className="text-3xl md:text-4xl font-bold font-poppins text-gray-900 mb-2">
                                 About <span className="gradient-text">Share4Good</span>
                             </h1>
@@ -164,43 +156,7 @@ const About = () => {
           </div>
         </section>
 
-            {/* Timeline */}
-            <section className="py-20 bg-white">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-16">
-                        <h2 className="section-title">Our <span className="gradient-text">Journey</span></h2>
-                        <p className="section-subtitle mt-4">
-                            Key milestones in our mission to transform giving
-                        </p>
-              </div>
 
-                    <div className="relative">
-                        <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-primary-500 to-secondary-500 hidden md:block"></div>
-
-                        <div className="space-y-12">
-                            {milestones.map((milestone, index) => (
-                                <div key={index} className={`flex flex-col md:flex-row items-center gap-8 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
-                                    <div className={`flex-1 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
-                                        <div className="card inline-block">
-                                            <span className="text-primary-600 font-bold text-lg">{milestone.year}</span>
-                                            <h3 className="text-xl font-semibold text-gray-800 mt-2 font-poppins">{milestone.title}</h3>
-                                            <p className="text-gray-600 mt-2">{milestone.description}</p>
-              </div>
-            </div>
-
-                                    <div className="relative z-10">
-                                        <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-full flex items-center justify-center shadow-lg">
-                                            <Award className="w-6 h-6 text-white" />
-              </div>
-            </div>
-
-                                    <div className="flex-1 hidden md:block"></div>
-              </div>
-                            ))}
-              </div>
-            </div>
-          </div>
-        </section>
 
             {/* Team Section */}
             <section className="py-20 bg-gray-50">

@@ -4,7 +4,7 @@ import HomePage from './pages/HomePage';
 import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
 import Dashboard from './pages/Dashboard.jsx';
-import VerifyDocuments from './pages/VerifyDocuments.jsx';
+
 import RequestForm from './pages/RequestForm.jsx';
 import CashRequestForm from './pages/CashRequestForm.jsx';
 import ProductRequestForm from './pages/ProductRequestForm.jsx';
@@ -26,6 +26,9 @@ import Contact from './pages/Contact.jsx';
 import Help from './pages/Help.jsx';
 import Terms from './pages/Terms.jsx';
 import Privacy from './pages/Privacy.jsx';
+import VerifyDocuments from './pages/VerifyDocuments.jsx';
+import PaymentSuccess from './pages/PaymentSuccess.jsx';
+import PaymentCancel from './pages/PaymentCancel.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 
 function App() {
@@ -45,107 +48,136 @@ function App() {
           <Route path="/privacy" element={<Privacy />} />
         </Route>
 
-        {/* Auth Routes (no layout) */}
+        {/* Auth Routes */}
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/verify-email" element={<VerifyEmail />} />
-        
-        {/* Bidding - Redirect to bidding-gallery */}
-        <Route path="/bidding" element={<Navigate to="/bidding-gallery" replace />} />
-        
-        {/* Protected Routes - Require User Authentication */}
-        <Route 
-          path="/dashboard" 
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/verify-documents" 
+
+        <Route
+          path="/verify-documents"
           element={
             <ProtectedRoute>
               <VerifyDocuments />
             </ProtectedRoute>
-          } 
+          }
         />
-        <Route 
-          path="/request-donation" 
+
+        {/* Bidding - Redirect to bidding-gallery */}
+        <Route path="/bidding" element={<Navigate to="/bidding-gallery" replace />} />
+
+        {/* Protected User Routes */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/request-donation"
           element={
             <ProtectedRoute>
               <RequestForm />
             </ProtectedRoute>
-          } 
+          }
         />
-        <Route 
-          path="/cash-request" 
+
+        <Route
+          path="/cash-request"
           element={
             <ProtectedRoute>
               <CashRequestForm />
             </ProtectedRoute>
-          } 
+          }
         />
-        <Route 
-          path="/product-request" 
+
+        <Route
+          path="/product-request"
           element={
             <ProtectedRoute>
               <ProductRequestForm />
             </ProtectedRoute>
-          } 
+          }
         />
-        <Route 
-          path="/donate" 
+
+        <Route
+          path="/donate"
           element={
             <ProtectedRoute>
               <DonationForm />
             </ProtectedRoute>
-          } 
+          }
         />
-        <Route 
-          path="/cash-donation" 
+
+        <Route
+          path="/cash-donation"
           element={
             <ProtectedRoute>
               <CashDonationForm />
             </ProtectedRoute>
-          } 
+          }
         />
-        <Route 
-          path="/product-donation" 
+
+        <Route
+          path="/product-donation"
           element={
             <ProtectedRoute>
               <ProductDonationForm />
             </ProtectedRoute>
-          } 
+          }
         />
-        <Route 
-          path="/browse-products" 
+
+        <Route
+          path="/browse-products"
           element={
             <ProtectedRoute>
               <ProductBrowse />
             </ProtectedRoute>
-          } 
+          }
         />
-        <Route 
-          path="/profile" 
+
+        <Route
+          path="/profile"
           element={
             <ProtectedRoute>
               <Profile />
             </ProtectedRoute>
-          } 
+          }
         />
-        
+
+        {/* Safepay Payment Return Routes */}
+        <Route
+          path="/payment-success/:donationId"
+          element={
+            <ProtectedRoute>
+              <PaymentSuccess />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/payment-cancel/:donationId"
+          element={
+            <ProtectedRoute>
+              <PaymentCancel />
+            </ProtectedRoute>
+          }
+        />
+
         {/* Admin Routes */}
         <Route path="/admin" element={<AdminLogin />} />
-        <Route 
-          path="/admin-panel" 
+
+        <Route
+          path="/admin-panel"
           element={
             <ProtectedRoute requireAdmin={true}>
               <AdminPanel />
             </ProtectedRoute>
-          } 
+          }
         />
       </Routes>
     </Router>

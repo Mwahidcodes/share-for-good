@@ -57,9 +57,9 @@ function RequestForm() {
         {/* Right Panel: Options */}
         <main className="flex-1 relative flex flex-col justify-center p-20 overflow-hidden bg-slate-50/30">
           <div className="relative z-10 w-full max-w-6xl animate-slide-up text-left">
-            <h1 className="text-5xl md:text-7xl font-medium mb-8 tracking-tighter leading-[1.1] text-[#124074]">
-              Assistance <br/>
-              <span className="text-[#124074] font-black">Required</span>
+            <h1 className="text-5xl md:text-7xl font-light mb-8 tracking-tighter leading-[1.1] text-[#124074]">
+              Request <br/>
+              <span className="text-[#124074] font-black">Hub</span>
             </h1>
 
             <div className="grid md:grid-cols-2 gap-12">

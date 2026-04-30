@@ -182,14 +182,7 @@ const Contact = () => {
                                 </div>
                             </div>
 
-                            {/* Map Placeholder */}
-                            <div className="card h-64 bg-gray-200 flex items-center justify-center">
-                                <div className="text-center text-gray-500">
-                                    <MapPin className="w-12 h-12 mx-auto mb-2 text-primary-500" />
-                                    <p className="font-medium">Map Location</p>
-                                    <p className="text-sm">Interactive map will be displayed here</p>
-                                </div>
-                            </div>
+
                         </div>
                     </div>
                 </div>

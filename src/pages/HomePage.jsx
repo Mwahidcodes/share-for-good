@@ -18,11 +18,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '../supabaseClient';
 
-const GALLERY_IMAGES = [
-    { src: 'https://images.unsplash.com/photo-1488521787991-7bbb851a4f90?w=800&q=80', alt: 'Volunteers helping in the community' },
-    { src: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&q=80', alt: 'Donation boxes and supplies' },
-    { src: 'https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800&q=80', alt: 'Hands coming together in support' },
-];
+
 
 const HomePage = () => {
     const [stats, setStats] = useState([
@@ -94,29 +90,31 @@ const HomePage = () => {
                 { icon: HeartHandshake, value: formatNumber(activeDonors), label: 'Active Donors' },
             ]);
 
-            // Fetch featured products (latest 3 approved products)
-            const { data: productsData } = await supabase
-                .from('product_donations')
-                .select('id, product_name, category, image_url')
-                .eq('status', 'approved')
-                .order('created_at', { ascending: false })
-                .limit(3);
-
-            if (productsData && productsData.length > 0) {
-                setFeaturedProducts(productsData.map(p => ({
-                    id: p.id,
-                    name: p.product_name || 'Donated Item',
-                    category: p.category,
-                    image: p.image_url || 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=400&h=300&fit=crop'
-                })));
-            } else {
-                // Fallback to dummy data if no products
-                setFeaturedProducts([
-                    { id: 1, name: 'Winter Clothes Bundle', category: 'Clothing', image: 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=400&h=300&fit=crop' },
-                    { id: 2, name: 'Study Books Set', category: 'Education', image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&h=300&fit=crop' },
-                    { id: 3, name: 'Kitchen Essentials', category: 'Household', image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop' },
-                ]);
-            }
+            // Set high-quality featured products (using professional images as requested)
+            const professionalFeatured = [
+                { 
+                    id: 'feat-1', 
+                    name: 'Essential Electronics', 
+                    category: 'Electronics', 
+                    image: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500&h=400&fit=crop',
+                    placeholder: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500&h=400&fit=crop'
+                },
+                { 
+                    id: 'feat-2', 
+                    name: 'Community Clothing Drive', 
+                    category: 'Clothing', 
+                    image: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500&h=400&fit=crop',
+                    placeholder: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500&h=400&fit=crop'
+                },
+                { 
+                    id: 'feat-3', 
+                    name: 'Educational Materials', 
+                    category: 'Education', 
+                    image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=500&h=400&fit=crop',
+                    placeholder: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=500&h=400&fit=crop'
+                }
+            ];
+            setFeaturedProducts(professionalFeatured);
 
             setLoading(false);
         } catch (error) {
@@ -159,21 +157,21 @@ const HomePage = () => {
         {
             name: 'Ahmed Khan',
             role: 'Donor',
-            image: 'https://images.unsplash.com/photo-1666433616111-e1a398ab878c?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+            image: '/assets/images/pakistani_donor_1_1777119286656.png',
             quote: 'Share4Good made it so easy to donate. I love seeing exactly how my contributions help others.',
             rating: 5,
         },
         {
             name: 'Fatima Ali',
             role: 'Recipient',
-            image: 'https://images.unsplash.com/photo-1764740146693-4955d02c98f9?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+            image: '/assets/images/pakistani_recipient_1_1777119302247.png',
             quote: 'Thanks to Share4Good, I received the medical help I desperately needed. Forever grateful!',
             rating: 5,
         },
         {
             name: 'Hassan Raza',
             role: 'Donor',
-            image: 'https://images.unsplash.com/photo-1722354980566-ec247cb4f1a8?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+            image: '/assets/images/pakistani_donor_2_1777119315869.png',
             quote: 'The transparency here is unmatched. I know exactly where my donations go.',
             rating: 5,
         },
@@ -187,7 +185,7 @@ const HomePage = () => {
                 {/* Background Image & Overlay */}
                 <div
                     className="absolute inset-0 bg-cover bg-center"
-                    style={{ backgroundImage: "url('https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1600&q=80')" }}
+                    style={{ backgroundImage: "url('/assets/images/asian_hero_charity_1777118731329.png')" }}
                 ></div>
                 {/* Primary theme color overlay */}
                 <div className="absolute inset-0 bg-primary-900/40"></div>
@@ -232,24 +230,7 @@ const HomePage = () => {
                 </div>
             </section>
 
-            {/* Photo strip — visual break */}
-            <section className="py-6 bg-white border-y border-gray-100">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-3 gap-2 sm:gap-3 rounded-2xl overflow-hidden shadow-lg ring-1 ring-gray-100">
-                        {GALLERY_IMAGES.map((img, i) => (
-                            <div key={i} className="relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden group">
-                                <img
-                                    src={img.src}
-                                    alt={img.alt}
-                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                    loading="lazy"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-60" />
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+
 
             {/* Stats Section */}
             <section className="py-16 bg-white">
@@ -285,7 +266,7 @@ const HomePage = () => {
 
                     <div className="hidden lg:block mb-12 rounded-2xl overflow-hidden shadow-card border border-gray-100">
                         <img
-                            src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1200&q=80"
+                            src="/assets/images/asian_hero_charity_1777118731329.png"
                             alt="Community support and giving"
                             className="w-full h-56 object-cover"
                             loading="lazy"
@@ -373,6 +354,9 @@ const HomePage = () => {
                                             src={product.image}
                                             alt={product.name}
                                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                            onError={(e) => {
+                                                e.target.src = product.placeholder;
+                                            }}
                                         />
                                         <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-medium text-primary-600">
                                             {product.category}
@@ -436,7 +420,7 @@ const HomePage = () => {
                     className="absolute inset-0 bg-cover bg-center"
                     style={{
                         backgroundImage:
-                            "url(https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1600&q=80)",
+                            "url(/assets/images/asian_hero_charity_1777118731329.png)",
                     }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-primary-900/90 via-primary-800/88 to-primary-700/85" />
